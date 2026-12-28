@@ -1,0 +1,128 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+template <typename T1, typename T2>
+
+class MemoryCalculate
+{
+public:
+    T1 id;
+    T2 name;
+
+    MemoryCalculate(T1 id, T2 name)
+    {
+        this->id = id;
+        this->name = name;
+    }
+
+    void getData()
+    {
+        cout << "ID: " << this->id << endl;
+        cout << "Name: " << this->name << endl
+             << endl;
+    }
+};
+
+int main()
+{
+    vector<MemoryCalculate<int, string>> arr;
+
+    int choice, id;
+    string name;
+
+    while (choice != 0)
+    {
+        cout << endl;
+        cout << "--- Select Your Choice---" << endl;
+        cout << "1. Add student" << endl;
+        cout << "2. Display all students" << endl;
+        cout << "3. Remove student by id" << endl;
+        cout << "4. Search student by id" << endl;
+        cout << "0. Exit" << endl;
+        cout << endl;
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter id: ";
+            cin >> id;
+
+            cout << "Enter name: ";
+            cin >> name;
+
+            arr.push_back(MemoryCalculate<int, string>(id, name));
+            break;
+
+        case 2:
+            for (int i = 0; i < arr.size(); i++)
+            {
+                arr.at(i).getData();
+            }
+            break;
+
+        case 3:
+        {
+            cout << "Enter id: ";
+            cin >> id;
+
+            bool dataFound = false;
+
+            for (int i = 0; i < arr.size(); i++)
+            {
+                if (arr.at(i).id == id)
+                {
+                    arr.erase(arr.begin() + i);
+                    dataFound = true;
+                    cout << "Student removed";
+                    break;
+                }
+            }
+
+            if (!dataFound)
+            {
+                cout << "Student not found";
+            }
+            break;
+        }
+
+        case 4:
+        {
+            cout << "Enter id: ";
+            cin >> id;
+
+            bool dataFound = false;
+
+            for (int i = 0; i < arr.size(); i++)
+            {
+                if (arr.at(i).id == id)
+                {
+                    arr.at(i).getData();
+                    dataFound = true;
+                    break;
+                }
+            }
+
+            if (!dataFound)
+            {
+                cout << "Student not found";
+            }
+            break;
+        }
+
+        case 0:
+            cout << "Exit";
+            break;
+
+        default:
+            cout << "Invalid Choice";
+            break;
+        }
+    }
+
+    return 0;
+}
