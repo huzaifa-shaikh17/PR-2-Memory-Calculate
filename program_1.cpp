@@ -45,17 +45,21 @@ int main()
 
         cout << "Enter your choice: ";
         cin >> choice;
+        cout << endl;
 
         switch (choice)
         {
         case 1:
-            cout << "Enter id: ";
+            cout << "Enter student id: ";
             cin >> id;
 
-            cout << "Enter name: ";
+            cout << "Enter student name: ";
             cin >> name;
 
             arr.push_back(MemoryCalculate<int, string>(id, name));
+
+            cout << endl
+                 << "Student added" << endl;
             break;
 
         case 2:
@@ -67,7 +71,7 @@ int main()
 
         case 3:
         {
-            cout << "Enter id: ";
+            cout << "Enter student id: ";
             cin >> id;
 
             bool dataFound = false;
@@ -78,21 +82,23 @@ int main()
                 {
                     arr.erase(arr.begin() + i);
                     dataFound = true;
-                    cout << "Student removed";
+                    cout << endl
+                         << "Student removed" << endl;
                     break;
                 }
             }
 
             if (!dataFound)
             {
-                cout << "Student not found";
+                cout << endl
+                     << "Student not found" << endl;
             }
             break;
         }
 
         case 4:
         {
-            cout << "Enter id: ";
+            cout << "Enter student id: ";
             cin >> id;
 
             bool dataFound = false;
@@ -109,17 +115,20 @@ int main()
 
             if (!dataFound)
             {
-                cout << "Student not found";
+                cout << endl
+                     << "Student not found" << endl;
             }
             break;
         }
 
         case 0:
-            cout << "Exit";
+            cout << endl
+                 << "Exit" << endl;
             break;
 
         default:
-            cout << "Invalid Choice";
+            cout << endl
+                 << "Invalid Choice" << endl;
             break;
         }
     }
