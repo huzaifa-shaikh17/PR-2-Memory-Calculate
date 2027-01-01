@@ -42,6 +42,23 @@ remove student records using their unique ID.
 ### 7. Exit Program
 ![Exit Program](screenshots/07-exit-program.png)
 
+## Video Explanation
+
+Watch the complete explanation of this project in Hindi.
+
+[![Memory-Calculate - Explanation]]
+(https://drive.google.com/file/d/1merAHdmt1SicstOlkkAPbdxUbZzii7z5/view?usp=drive_link)
+
+**Topics Covered in Video:**
+- Introduction to the project
+- Class Template and Constructor
+- Vector and its functions
+- Add Student
+- Display All Students
+- Search Student by ID
+- Remove Student by ID
+- Complete program execution
+
 ## C++ Concepts Used
 - Class and Objects
 - Class Templates
